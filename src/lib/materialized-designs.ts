@@ -1,9 +1,9 @@
-import origamiProbes from './assets/origami-probes.jpg';
+import comet from './assets/expedition/27-comet.webp';
 import type { Design } from './designs';
 import { materializedPageForPath, type MaterializedPage, type MaterializedScene } from './materialized-pages';
 
 const scenes: Record<MaterializedScene, string> = {
-  'origami-probes': origamiProbes
+  '27-comet': comet
 };
 
 export function designForMaterializedPage(page: MaterializedPage): Design {

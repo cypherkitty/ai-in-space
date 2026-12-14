@@ -32,7 +32,7 @@ function escapeHtml(value: string): string {
 
 for (const page of materializedPages) {
   const outputPath = join(distDir, page.path, 'index.html');
-  const sceneAsset = assetFiles.find((name) => name.startsWith(`${page.scene}-`) && !name.includes('-preview-') && name.endsWith('.jpg'));
+  const sceneAsset = assetFiles.find((name) => name.startsWith(`${page.scene}-`) && !name.includes('-preview-') && name.endsWith('.webp'));
   if (!sceneAsset) throw new Error(`Could not find the built ${page.scene} scene asset`);
 
   const title = escapeHtml(page.metaTitle);
@@ -82,7 +82,7 @@ function findAsset(prefix: string, suffix: string, exclude = ''): string {
 
 for (const page of staticLandingPages) {
   const outputPath = join(distDir, page.path, 'index.html');
-  const orbitalEarth = findAsset('orbital-earth-', '.jpg', '-preview-');
+  const orbitalEarth = findAsset('10-aphelion-', '.webp', '-preview-');
   const replacements = new Map([
     ['{{ORBITAL_EARTH_ASSET}}', `../../assets/${orbitalEarth}`],
     ['{{ORBITAL_EARTH_SOCIAL_URL}}', `https://ai-in.space/assets/${orbitalEarth}`],

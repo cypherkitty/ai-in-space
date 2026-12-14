@@ -1,6 +1,7 @@
+import { message } from './slogans';
 import type { Design } from './designs';
 
-export type MaterializedScene = 'origami-probes';
+export type MaterializedScene = '27-comet';
 
 export interface MaterializedPage {
   path: string;
@@ -16,8 +17,8 @@ export const materializedPages: readonly MaterializedPage[] = [
     path: '/design/outer-atlas/',
     canonicalUrl: 'https://ai-in.space/design/outer-atlas/',
     metaTitle: 'Outer Atlas — AI in Space',
-    metaDescription: 'Make autonomy answerable. Independent action remains traceable to its evidence, constraints, and intended scientific goal.',
-    scene: 'origami-probes',
+    metaDescription: message('comet').summary,
+    scene: '27-comet',
     design: {
       id: 'signal-9a3',
       index: 'G27',
@@ -31,12 +32,7 @@ export const materializedPages: readonly MaterializedPage[] = [
       text: '#fff0dc',
       muted: '#b7957e',
       panel: 'rgba(36, 30, 27, .82)',
-      kicker: 'Flight logic / audit ready',
-      title: 'Make autonomy',
-      titleLine2: 'answerable',
-      summary: 'Independent action remains traceable to its evidence, constraints, and intended scientific goal.',
-      action: 'Open the inquiry',
-      storyTitle: 'The next observation changes the map.',
+      ...message('comet'),
       widgets: ['delay', 'mission', 'signal'],
       stats: [
         ['046', 'candidate', 'object'],

@@ -1,0 +1,610 @@
+{
+  "code": {
+    "en": {
+      "title": "What survives a reboot?",
+      "intro": "A power dip resets the flight computer halfway through a survey. Here’s how the software can pick up where it left off.",
+      "principles": [
+        {
+          "title": "Checkpoint",
+          "description": "Save the last completed exposure and its position in the queue."
+        },
+        {
+          "title": "Recover",
+          "description": "Check the saved state against the camera’s own frame counter."
+        },
+        {
+          "title": "Replay",
+          "description": "Cut power at every step in a simulator and check for missing or duplicate frames."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Что переживёт перезагрузку?",
+      "intro": "Посреди съёмки из-за скачка питания перезапускается компьютер. Как продолжить работу с того же места?",
+      "principles": [
+        {
+          "title": "Контрольная точка",
+          "description": "Сохраните последний готовый кадр и его номер в очереди."
+        },
+        {
+          "title": "Восстановление",
+          "description": "Сверьте запись со счётчиком кадров самой камеры."
+        },
+        {
+          "title": "Повтор",
+          "description": "В симуляторе отключайте питание на каждом шаге и ищите пропуски или дубли."
+        }
+      ]
+    }
+  },
+  "autonomy": {
+    "en": {
+      "title": "The camera has a choice.",
+      "intro": "A flash interrupts a scheduled survey. An onboard planner has to decide whether a second look is worth the time.",
+      "principles": [
+        {
+          "title": "Detect",
+          "description": "Compare consecutive frames and check the sensor for hot pixels."
+        },
+        {
+          "title": "Replan",
+          "description": "Estimate the energy and time needed to keep the source in view."
+        },
+        {
+          "title": "Report",
+          "description": "Return the images along with the schedule changes they triggered."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Камере предстоит выбор.",
+      "intro": "Во время плановой съёмки появляется вспышка. Бортовой планировщик решает, стоит ли задержаться ради второго кадра.",
+      "principles": [
+        {
+          "title": "Обнаружение",
+          "description": "Сравните соседние кадры и проверьте, нет ли на матрице горячих пикселей."
+        },
+        {
+          "title": "Новый план",
+          "description": "Оцените, сколько энергии и времени уйдёт на сопровождение источника."
+        },
+        {
+          "title": "Отчёт",
+          "description": "Отправьте снимки вместе с изменениями, которые они внесли в расписание."
+        }
+      ]
+    }
+  },
+  "routing": {
+    "en": {
+      "title": "What if the route exists only tomorrow?",
+      "intro": "A probe has a full recorder and no line of sight to Earth. An orbiter will pass overhead in six hours.",
+      "principles": [
+        {
+          "title": "Predict contact",
+          "description": "Use orbital positions to find the interval when both radios can connect."
+        },
+        {
+          "title": "Fill the window",
+          "description": "Estimate the bytes that will fit and put time-sensitive data first."
+        },
+        {
+          "title": "Carry it home",
+          "description": "The orbiter holds the files until a ground station comes into view."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Что, если маршрут появится только завтра?",
+      "intro": "Память зонда заполнена, Земля вне прямой видимости. Через шесть часов над зондом пройдёт спутник.",
+      "principles": [
+        {
+          "title": "Окно связи",
+          "description": "По орбитам определите интервал, когда оба аппарата смогут связаться."
+        },
+        {
+          "title": "Очередь",
+          "description": "Оцените объём передачи и поставьте в начало очереди срочные данные."
+        },
+        {
+          "title": "Доставка",
+          "description": "Спутник хранит файлы до появления наземной станции."
+        }
+      ]
+    }
+  },
+  "distributed": {
+    "en": {
+      "title": "The network splits in two.",
+      "intro": "Two groups of satellites keep observing while they are out of contact. Each returns with a different version of the sky.",
+      "principles": [
+        {
+          "title": "Local writes",
+          "description": "Give each observation a stable identifier at the source."
+        },
+        {
+          "title": "Sync",
+          "description": "Exchange the lists of missing records when the groups meet again."
+        },
+        {
+          "title": "Resolve",
+          "description": "Keep both measurements when two instruments disagree about a star."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Сеть разделилась надвое.",
+      "intro": "Две группы спутников продолжают наблюдения без связи друг с другом. У каждой теперь своя версия небесной карты.",
+      "principles": [
+        {
+          "title": "Локальная запись",
+          "description": "Присвойте каждому наблюдению уникальный номер прямо на борту."
+        },
+        {
+          "title": "Сверка",
+          "description": "При встрече обменяйтесь списками недостающих записей."
+        },
+        {
+          "title": "Расхождения",
+          "description": "Если приборы по-разному оценили яркость звезды, сохраните оба измерения."
+        }
+      ]
+    }
+  },
+  "quantum": {
+    "en": {
+      "title": "What survives the trip through air?",
+      "intro": "Imagine a satellite sending entangled photons to two observatories. Most never reach a detector. The experiment lives in the pairs that do.",
+      "principles": [
+        {
+          "title": "Prepare",
+          "description": "A source produces pairs with correlated polarizations."
+        },
+        {
+          "title": "Measure",
+          "description": "Each station chooses a measurement basis and records its local result."
+        },
+        {
+          "title": "Compare",
+          "description": "A classical link brings the two records together for a statistical test."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Что долетит сквозь атмосферу?",
+      "intro": "Представьте спутник, который отправляет запутанные фотоны в две обсерватории. Лишь часть пар достигнет обоих детекторов.",
+      "principles": [
+        {
+          "title": "Источник",
+          "description": "Источник создаёт пары фотонов с коррелированными поляризациями."
+        },
+        {
+          "title": "Измерение",
+          "description": "Каждая станция выбирает базис измерения и записывает свой результат."
+        },
+        {
+          "title": "Сравнение",
+          "description": "Обычный канал связи объединяет записи для статистической проверки."
+        }
+      ]
+    }
+  },
+  "gravity": {
+    "en": {
+      "title": "A clock can measure height.",
+      "intro": "Two identical clocks on different floors of a tower accumulate slightly different amounts of time. Can the experiment resolve the difference?",
+      "principles": [
+        {
+          "title": "Calibrate",
+          "description": "Run both clocks side by side to measure their initial offset."
+        },
+        {
+          "title": "Separate",
+          "description": "Raise one clock and compare frequencies through an optical link."
+        },
+        {
+          "title": "Reverse",
+          "description": "Swap the instruments to check whether the shift follows the height."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Часы измеряют высоту.",
+      "intro": "Двое одинаковых часов на разных этажах башни идут с чуть разной скоростью. Уловят ли приборы разницу?",
+      "principles": [
+        {
+          "title": "Калибровка",
+          "description": "Сначала поставьте часы рядом и измерьте начальное расхождение."
+        },
+        {
+          "title": "Высота",
+          "description": "Поднимите одни часы выше и сравните частоты по оптической линии."
+        },
+        {
+          "title": "Перестановка",
+          "description": "Поменяйте часы местами и проверьте, как изменится знак сдвига."
+        }
+      ]
+    }
+  },
+  "spectra": {
+    "en": {
+      "title": "A planet crosses a star.",
+      "intro": "A thin ring of atmosphere changes the starlight reaching a telescope. Finding that small difference takes two sets of observations.",
+      "principles": [
+        {
+          "title": "Reference",
+          "description": "Record the spectrum before the planet enters the frame."
+        },
+        {
+          "title": "Transit",
+          "description": "Measure the fraction of light lost at each wavelength during the crossing."
+        },
+        {
+          "title": "Identify",
+          "description": "Check several absorption bands before assigning a molecule to the signal."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Планета проходит перед звездой.",
+      "intro": "Тонкое кольцо атмосферы меняет свет звезды. Чтобы уловить разницу, нужны две серии наблюдений.",
+      "principles": [
+        {
+          "title": "Эталон",
+          "description": "Запишите спектр до начала транзита."
+        },
+        {
+          "title": "Транзит",
+          "description": "Измерьте долю потерянного света на каждой длине волны во время прохождения."
+        },
+        {
+          "title": "Состав",
+          "description": "Сверьте сразу несколько полос поглощения, прежде чем назвать молекулу."
+        }
+      ]
+    }
+  },
+  "radio": {
+    "en": {
+      "title": "Build an antenna out of time.",
+      "intro": "A wave from deep space reaches one dish a little earlier than another. That delay helps locate the source.",
+      "principles": [
+        {
+          "title": "Record",
+          "description": "Store the voltage stream at each station against a precise local clock."
+        },
+        {
+          "title": "Correlate",
+          "description": "Shift the recordings until their shared signal lines up."
+        },
+        {
+          "title": "Locate",
+          "description": "Combine delays from several antenna pairs to narrow the patch of sky."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Антенна из разницы во времени.",
+      "intro": "Одна антенна принимает космическую волну чуть раньше другой. Эта задержка помогает определить положение источника.",
+      "principles": [
+        {
+          "title": "Запись",
+          "description": "Привяжите отсчёты напряжения на каждой станции к точным местным часам."
+        },
+        {
+          "title": "Корреляция",
+          "description": "Сдвигайте записи во времени до совпадения общего сигнала."
+        },
+        {
+          "title": "Поиск",
+          "description": "Объедините задержки нескольких пар антенн и сузьте область поиска."
+        }
+      ]
+    }
+  },
+  "cosmos": {
+    "en": {
+      "title": "How do you test a universe?",
+      "intro": "Start a simulation with tiny density variations and let gravity shape the result. Then turn a virtual telescope on it.",
+      "principles": [
+        {
+          "title": "Set the seed",
+          "description": "Keep the initial pattern fixed while varying one cosmological parameter."
+        },
+        {
+          "title": "Mock survey",
+          "description": "Apply the same brightness limits and sky coverage as a real survey."
+        },
+        {
+          "title": "Count pairs",
+          "description": "Compare the spacing of simulated galaxies with the observed catalog."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Как проверить модель Вселенной?",
+      "intro": "Запустите расчёт с малыми перепадами плотности. Дайте гравитации время, затем направьте на результат виртуальный телескоп.",
+      "principles": [
+        {
+          "title": "Начало",
+          "description": "Сохраните исходное распределение и меняйте один космологический параметр."
+        },
+        {
+          "title": "Обзор",
+          "description": "Воспроизведите предел яркости и область неба реального обзора."
+        },
+        {
+          "title": "Статистика",
+          "description": "Сравните расстояния между парами галактик в расчёте и в каталоге."
+        }
+      ]
+    }
+  },
+  "orbit": {
+    "en": {
+      "title": "Where will two paths meet?",
+      "intro": "A rendezvous takes more than crossing the same point. The spacecraft must arrive together with nearly matching velocities.",
+      "principles": [
+        {
+          "title": "Propagate",
+          "description": "Calculate the position of each body as the encounter approaches."
+        },
+        {
+          "title": "Correct",
+          "description": "Compare small course changes by fuel cost and arrival time."
+        },
+        {
+          "title": "Update",
+          "description": "Use the next navigation image to refine the predicted separation."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Где встретятся две траектории?",
+      "intro": "Для встречи мало пройти через одну точку. Аппараты должны оказаться там одновременно и почти сравнять скорости.",
+      "principles": [
+        {
+          "title": "Прогноз",
+          "description": "Рассчитайте положения обоих тел вплоть до сближения."
+        },
+        {
+          "title": "Коррекция",
+          "description": "Сопоставьте варианты манёвра по расходу топлива и времени прибытия."
+        },
+        {
+          "title": "Уточнение",
+          "description": "По новому навигационному снимку уточните расстояние в момент встречи."
+        }
+      ]
+    }
+  },
+  "robots": {
+    "en": {
+      "title": "A wheel turns. Did the rover move?",
+      "intro": "Soft soil can make an odometer wildly optimistic. A second estimate comes from the landscape itself.",
+      "principles": [
+        {
+          "title": "Track",
+          "description": "Match the corners of rocks across consecutive camera frames."
+        },
+        {
+          "title": "Estimate",
+          "description": "Reconstruct camera motion and compare it with wheel rotation."
+        },
+        {
+          "title": "Adapt",
+          "description": "Mark slippery ground on the map so the next route can avoid it."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Колесо крутится. А машина едет?",
+      "intro": "На рыхлом грунте одометр завышает пройденный путь. Вторую оценку даёт сам ландшафт.",
+      "principles": [
+        {
+          "title": "Ориентиры",
+          "description": "Сопоставьте края камней на соседних кадрах."
+        },
+        {
+          "title": "Движение",
+          "description": "Восстановите движение камеры и сравните его с оборотами колёс."
+        },
+        {
+          "title": "Маршрут",
+          "description": "Отметьте участки пробуксовки на карте, чтобы в следующий раз их объехать."
+        }
+      ]
+    }
+  },
+  "solar": {
+    "en": {
+      "title": "A flare is only the first frame.",
+      "intro": "An eruption can send a cloud of plasma across the solar system. Forecasting its arrival starts with the shape of the expanding front.",
+      "principles": [
+        {
+          "title": "Image",
+          "description": "Block the bright disk to follow material leaving the corona."
+        },
+        {
+          "title": "Track",
+          "description": "Combine different viewing angles to estimate direction and speed."
+        },
+        {
+          "title": "Forecast",
+          "description": "Run several solar wind scenarios and report an arrival interval."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Вспышка даёт лишь первый кадр.",
+      "intro": "Солнечный выброс может отправить облако плазмы через всю систему. Для прогноза нужна форма расширяющегося фронта.",
+      "principles": [
+        {
+          "title": "Снимок",
+          "description": "Закройте яркий диск, чтобы проследить выброс из короны."
+        },
+        {
+          "title": "Траектория",
+          "description": "По нескольким ракурсам оцените направление и скорость."
+        },
+        {
+          "title": "Прогноз",
+          "description": "Рассчитайте несколько вариантов солнечного ветра и укажите интервал прибытия."
+        }
+      ]
+    }
+  },
+  "learning": {
+    "en": {
+      "title": "Can a small model catch a rare flash?",
+      "intro": "The camera runs all night. A useful benchmark asks which events a model catches and how much power it spends watching.",
+      "principles": [
+        {
+          "title": "Inject",
+          "description": "Add flashes of known brightness to recorded sensor noise."
+        },
+        {
+          "title": "Benchmark",
+          "description": "Measure latency and energy per frame on the actual flight processor."
+        },
+        {
+          "title": "Audit",
+          "description": "Inspect missed events alongside false alarms at each brightness level."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Заметит ли компактная сеть редкую вспышку?",
+      "intro": "Камера работает всю ночь. В испытании важны и пойманные события, и энергия, потраченная на наблюдение.",
+      "principles": [
+        {
+          "title": "Имитация",
+          "description": "Добавьте вспышки известной яркости к реальному шуму датчика."
+        },
+        {
+          "title": "Замеры",
+          "description": "Измерьте задержку и расход энергии на кадр на бортовом процессоре."
+        },
+        {
+          "title": "Ошибки",
+          "description": "Для каждого уровня яркости изучите пропуски и ложные срабатывания."
+        }
+      ]
+    }
+  },
+  "archive": {
+    "en": {
+      "title": "Can you rerun the night?",
+      "intro": "A surprising data point sends a researcher back through years of software updates. The archive needs a way to reconstruct the original result.",
+      "principles": [
+        {
+          "title": "Freeze inputs",
+          "description": "Save the original frames with the calibration files used that night."
+        },
+        {
+          "title": "Pin versions",
+          "description": "Record the code revision, libraries and configuration for each run."
+        },
+        {
+          "title": "Compare runs",
+          "description": "Repeat the analysis with today’s pipeline and inspect the differences."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Можно ли повторить ту ночь?",
+      "intro": "Странная точка на графике отправляет исследователя на годы назад. Как воспроизвести расчёт после десятков обновлений?",
+      "principles": [
+        {
+          "title": "Исходники",
+          "description": "Сохраните исходные кадры и файлы калибровки той ночи."
+        },
+        {
+          "title": "Версии",
+          "description": "Для каждого запуска запишите ревизию кода, библиотеки и настройки."
+        },
+        {
+          "title": "Сравнение",
+          "description": "Повторите анализ современными инструментами и изучите разницу."
+        }
+      ]
+    }
+  },
+  "life": {
+    "en": {
+      "title": "Would we recognize Earth from far away?",
+      "intro": "Reduce a view of Earth to a single point of light. Which signs of oceans, clouds and life could a distant observer recover?",
+      "principles": [
+        {
+          "title": "Rotate",
+          "description": "Track the changing light as continents and oceans turn into view."
+        },
+        {
+          "title": "Filter",
+          "description": "Compare visible and infrared bands through different amounts of cloud."
+        },
+        {
+          "title": "Challenge",
+          "description": "Try to reproduce the same signal with a lifeless planet model."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Узнаем ли мы Землю издалека?",
+      "intro": "Уменьшите изображение Земли до точки. Какие признаки океанов, облаков и жизни различит далёкий наблюдатель?",
+      "principles": [
+        {
+          "title": "Вращение",
+          "description": "Проследите, как меняется свет при появлении материков и океанов."
+        },
+        {
+          "title": "Фильтры",
+          "description": "Сравните видимый и инфракрасный диапазоны при разной облачности."
+        },
+        {
+          "title": "Проверка",
+          "description": "Попробуйте получить тот же сигнал в модели безжизненной планеты."
+        }
+      ]
+    }
+  },
+  "hardware": {
+    "en": {
+      "title": "One orbit on a fixed energy budget.",
+      "intro": "Every instrument shares the same battery. Build a schedule that gets the data home and leaves enough charge for the next eclipse.",
+      "principles": [
+        {
+          "title": "Generate",
+          "description": "Estimate solar output along the orbit as the panels turn."
+        },
+        {
+          "title": "Allocate",
+          "description": "Place the camera, processor and radio loads on a common timeline."
+        },
+        {
+          "title": "Stress test",
+          "description": "Repeat the calculation with a longer shadow and a weaker battery."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Один виток на одном заряде.",
+      "intro": "Все приборы питаются от общей батареи. Как передать данные и сохранить заряд для следующего входа в тень?",
+      "principles": [
+        {
+          "title": "Генерация",
+          "description": "Рассчитайте выработку энергии по мере поворота панелей на орбите."
+        },
+        {
+          "title": "Расход",
+          "description": "Нанесите нагрузку камеры, процессора и передатчика на одну шкалу времени."
+        },
+        {
+          "title": "Испытание",
+          "description": "Повторите расчёт для более долгой тени и изношенной батареи."
+        }
+      ]
+    }
+  }
+}

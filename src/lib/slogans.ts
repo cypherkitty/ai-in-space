@@ -1,6 +1,8 @@
 import englishSlogans from './content/slogans.en.json';
 
 export type CopyPack = {
+  messageId: string;
+  topic: string;
   kicker: string;
   title: string;
   titleLine2: string;
@@ -9,6 +11,14 @@ export type CopyPack = {
 };
 
 export const copyPacks: CopyPack[] = englishSlogans;
+const byId = new Map(copyPacks.map(copy => [copy.messageId, copy]));
+
+export function message(id: string): CopyPack {
+  const pack = byId.get(id);
+  if (!pack) throw new Error(`Missing message ${id}`);
+  return pack;
+}
+
 export const newCopyPacks: CopyPack[] = copyPacks.slice(24);
 export const additionalCopyPacks: CopyPack[] = copyPacks.slice(-100);
 

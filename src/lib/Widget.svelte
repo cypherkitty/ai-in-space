@@ -33,11 +33,11 @@
   ];
 
   const quoteVariants = [
-    ['The universe is not obliged to be obvious. Our tools should be patient enough to notice.', '03'],
-    ['A useful model leaves the evidence more interesting than it found it.', '07'],
-    ['Distance does not make a question smaller. It makes attention more precise.', '12'],
-    ['The anomaly is not the answer. It is permission to look again.', '18'],
-    ['Good instruments preserve doubt until another observation can reach it.', '24']
+    ['An uplink carries instructions. The next frame depends on what the camera sees in flight.', 'По каналу связи приходят инструкции. Следующий кадр зависит от того, что камера увидит в полёте.'],
+    ['Every timestamp needs a clock, a reference frame and an error estimate.', 'Для каждой метки времени нужны часы, система отсчёта и оценка погрешности.'],
+    ['A missed contact can turn a ten-minute queue into a full orbit of stored data.', 'После пропущенного сеанса связи к десяти минутам данных может добавиться целый виток.'],
+    ['Run the same frames through two versions of the model. Which stars moved?', 'Обработайте одни и те же кадры двумя версиями модели. Какие звёзды сместились?'],
+    ['A detector has its own signature. Measure it with the shutter closed.', 'У детектора есть собственный сигнал. Измерьте его с закрытым затвором.']
   ];
 
   const missionVariants = [
@@ -118,7 +118,7 @@
   const choose = <T,>(values: readonly T[], key: string, salt: string): T => values[hash(`${key}:${salt}`) % values.length]!;
   const range = (key: string, salt: string, min: number, max: number): number => min + (hash(`${key}:${salt}`) % (max - min + 1));
 
-  $: widgetKey = `${design.id}:${design.seed ?? 'curated'}:${design.copySeed ?? 'copy'}:${type}`;
+  $: widgetKey = `${design.id}:${design.seed ?? 'curated'}:${type}`;
   $: signal = choose(signalVariants, widgetKey, 'signal');
   $: coordinates = choose(coordinateVariants, widgetKey, 'coordinates');
   $: progress = choose(progressVariants, widgetKey, 'progress');
@@ -155,8 +155,8 @@
     <footer>{progress.amount} <span>{progress.time}</span></footer>
   {:else if type === 'quote'}
     <span class="quote-mark">“</span>
-    <p class="quote">{quote[0]}</p>
-    <footer>{tt('FIELD PRINCIPLE')} <span>№ {quote[1]}</span></footer>
+    <p class="quote">{quote[locale === 'ru' ? 1 : 0]}</p>
+    <footer>{tt('FIELD PRINCIPLE')} <span>№ 0{quoteVariants.indexOf(quote)+1}</span></footer>
   {:else if type === 'mission'}
     <header><span>{tt('Next mission')}</span><b>{mission.code}</b></header>
     <div class="mission-line"><i></i><i></i><i></i><i></i></div>

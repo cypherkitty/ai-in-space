@@ -1,5 +1,7 @@
-import type { Design, ResearchPrinciple } from './designs';
+import type { Design } from './designs';
 import type { CopyPack } from './slogans';
+import research from './content/research.json';
+import statTranslations from './content/stats.ru.json';
 import russianManifests from './content/manifests.ru.json';
 
 export type Locale = 'en' | 'ru';
@@ -8,9 +10,7 @@ const messages = {
   en: {
     mission: 'Mission', technology: 'Technology', research: 'Research', missionOpen: 'Mission channel open', join: 'Join the Mission',
     alternate: 'Alternate signal', newInterface: 'New interface', all: 'All', remix: 'Remix', newMessage: 'New message', explore: 'Explore the Research',
-    scroll: 'Scroll to transmit', working: 'Working beyond Earth', storyFallback: 'The next observation changes the map.',
-    storyA: 'Not replacing people. Extending what a small team can observe, compare, and decide when the answer is millions of kilometres away.',
-    storyB: 'AI in Space develops legible, resilient systems for autonomous science, mission planning, and the discovery of patterns too faint for a hurried eye.',
+    scroll: 'Scroll to transmit', working: 'Working beyond Earth',
     footer: 'INTELLIGENCE FOR ELSEWHERE', close: 'Close signup form', channel: 'Mission channel / open', received: 'Transmission received',
     manifest: 'You’re on the manifest.', nextSignal: 'The next meaningful signal will find its way to', returnMission: 'Return to the mission',
     signupCopy: 'Receive occasional transmissions from AI in Space. No noise—only meaningful updates.', email: 'Your email', submit: 'Join',
@@ -24,9 +24,7 @@ const messages = {
   ru: {
     mission: 'Миссия', technology: 'Технологии', research: 'Исследования', missionOpen: 'Канал миссии открыт', join: 'Стать частью миссии',
     alternate: 'Альтернативный сигнал', newInterface: 'Новый интерфейс', all: 'Все', remix: 'Ремикс', newMessage: 'Новое сообщение', explore: 'Изучить исследования',
-    scroll: 'Прокрутите для передачи', working: 'Работаем за пределами Земли', storyFallback: 'Следующее наблюдение меняет карту.',
-    storyA: 'Не заменяем людей. Расширяем возможности небольшой команды наблюдать, сравнивать и принимать решения за миллионы километров от Земли.',
-    storyB: 'AI in Space создаёт понятные и устойчивые системы для автономной науки, планирования миссий и поиска закономерностей, слишком слабых для торопливого взгляда.',
+    scroll: 'Прокрутите для передачи', working: 'Работаем за пределами Земли',
     footer: 'ИНТЕЛЛЕКТ ДЛЯ ДАЛЬНИХ МИРОВ', close: 'Закрыть форму', channel: 'Канал миссии / открыт', received: 'Передача принята',
     manifest: 'Вы в составе миссии.', nextSignal: 'Следующий важный сигнал найдёт вас по адресу', returnMission: 'Вернуться к миссии',
     signupCopy: 'Получайте редкие передачи от AI in Space. Без шума — только значимые обновления.', email: 'Ваш email', submit: 'Вступить',
@@ -42,53 +40,26 @@ const messages = {
 export type MessageKey = keyof typeof messages.en;
 export const t = (locale: Locale, key: MessageKey): string => messages[locale][key];
 
-const ruCopyPacks: CopyPack[] = russianManifests;
+const statLabels: Record<string, string[]> = statTranslations;
+const ruCopyPacks = new Map<string, CopyPack>(russianManifests.map(copy => [copy.messageId, copy]));
 
-const hash = (value: string): number => {
-  let result = 2166136261;
-  for (let index = 0; index < value.length; index += 1) {
-    result ^= value.charCodeAt(index);
-    result = Math.imul(result, 16777619);
-  }
-  return result >>> 0;
-};
+export function researchFor(design: Design, locale: Locale) {
+  return research[design.topic as keyof typeof research][locale];
+}
 
 export const localizeDesign = (design: Design, locale: Locale): Design => {
   if (locale === 'en') return design;
-  const key = `${design.id}:${design.copySeed ?? design.seed ?? design.index}`;
-  const copy = ruCopyPacks[hash(key) % ruCopyPacks.length]!;
+  const copy = ruCopyPacks.get(design.messageId);
+  if (!copy) throw new Error(`Missing translation for ${design.messageId}`);
   return {
     ...design,
-    kicker: copy.kicker,
-    title: copy.title,
-    titleLine2: copy.titleLine2,
-    summary: copy.summary,
-    action: copy.action,
-    storyTitle: copy.titleLine2,
-    stats: design.stats.map(([value, label]) => [value, label === 'missions' ? 'миссий' : label === 'space data' ? 'космических данных' : 'моделей', label === 'supported' ? 'поддержано' : label === 'processed' ? 'обработано' : 'развёрнуто']) as [string, string, string][]
+    ...copy,
+    stats: design.stats.map(([value, label, unit]) => {
+      const [a,b] = statLabels[label + ' ' + unit] ?? [label, unit];
+      return [value, a!, b!];
+    })
   };
 };
-
-const ruPrinciples: ResearchPrinciple[][] = [
-  [
-    { title: 'Наблюдать', description: 'Превращать необработанные данные приборов в свидетельства, не стирая неопределённость.' },
-    { title: 'Связывать', description: 'Соединять наблюдения во времени, между инструментами и миссиями.' },
-    { title: 'Действовать', description: 'Принимать ограниченные решения, когда Земля слишком далеко для мгновенного ответа.' }
-  ],
-  [
-    { title: 'Слушать', description: 'Сохранять слабый сигнал достаточно долго, чтобы отличить структуру от случайности.' },
-    { title: 'Проверять', description: 'Держать альтернативные объяснения открытыми до следующего независимого наблюдения.' },
-    { title: 'Помнить', description: 'Передавать вместе с результатом его происхождение, границы и контекст.' }
-  ],
-  [
-    { title: 'Замечать', description: 'Находить события, которые слишком редки, коротки или слабы для торопливого взгляда.' },
-    { title: 'Объяснять', description: 'Делать путь от измерения до вывода видимым для исследовательской команды.' },
-    { title: 'Продолжать', description: 'Поддерживать научную работу между сеансами связи и сменами поколений миссии.' }
-  ]
-];
-
-export const localizedPrinciples = (design: Design, locale: Locale, fallback: ResearchPrinciple[]): ResearchPrinciple[] =>
-  locale === 'en' ? fallback : ruPrinciples[hash(`${design.id}:principles`) % ruPrinciples.length]!;
 
 export const telemetryText = (locale: Locale, value: string): string => {
   if (locale === 'en') return value;

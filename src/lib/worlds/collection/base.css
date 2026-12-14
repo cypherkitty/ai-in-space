@@ -1,0 +1,108 @@
+:where(.world) > .work {
+  min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:clip;
+  padding-inline:var(--pad);--face:var(--display);--weight:790;--leading:.94;--size:min(9.5vw,16svh);--track:-.065em;
+  & .mast {display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:clamp(18px,3svh,48px);position:relative;z-index:3}
+  & .mast strong {font:var(--logo-weight,820) clamp(24px,2.35vw,46px)/1 var(--logo,var(--display));display:flex;align-items:center;letter-spacing:-.066em;gap:.3em;white-space:nowrap}
+  & .mast i {font:normal 1.3em/.9 var(--sans);color:var(--mark,var(--spot));letter-spacing:0}
+  & :is(.micro,.mast>span) {font:var(--mini) var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  & .lead, & h1 {min-width:0}
+  & .rail :is(button,label) {flex-shrink:0}
+  & .lead .micro {margin-bottom:3.6svh}
+  & p {font-size:var(--body);line-height:1.48;max-width:41ch}
+  & .lead p {margin:3.4svh 0 4.2svh}
+  & .primary {font:640 clamp(15px,1.12vw,24px) var(--sans);border-bottom:1.5px solid;padding:9px 0;gap:22px}
+  & .action {padding:12px 20px;gap:12px;background:var(--spot);color:var(--onspot);border-radius:var(--tool-radius,48px);font:620 clamp(14px,1vw,21px) var(--sans)}
+  & .halves {display:grid;align-items:center;flex:1;gap:6vw;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:5svh 0}
+  &.alt .halves {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  &.alt .halves>.lead {order:2}
+  & .rail {display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:3svh}
+  & input[type=range] {accent-color:var(--ink);cursor:ew-resize;min-width:0;width:min(18vw,280px)}
+  & .center h1 span {margin-inline:auto}
+  &.serif {--face:var(--serif);--leading:1.02;--weight:530;--logo:var(--serif);--logo-weight:630}
+  &.serif h1 span+span {font-style:italic}
+  &.poster {--face:var(--tall);--weight:860;--leading:.9;--track:-.035em;--size:min(13vw,18svh)}
+  &.poster h1 {text-transform:uppercase}
+  &.square {--tool-radius:2px}
+}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+  :where(.world) > .work {
+    && {--size:14vw}
+    &.poster {--size:18vw}
+    & .mast {padding:18px 0;gap:6px}
+    & .mast strong {font-size:clamp(16px,4.8vw,28px)}
+    & .mast>span {display:none}
+    & .lead .micro {margin-bottom:16px}
+    & .lead p {margin:17px 0}
+    & .rail {padding-block:19px;gap:10px;flex-wrap:wrap}
+    & .halves,&.alt .halves {display:flex;flex-direction:column-reverse;justify-content:center;gap:4svh;padding:3svh 0 6svh}
+    & .halves>* {width:100%}
+    &.alt .halves>.lead {order:0}
+    & input[type=range] {width:29vw}
+  }
+}
+@media(max-width:360px){.world > .work .mast strong i {display:none}}
+
+/* The masthead belongs to the object. A binding on a book, a service band
+   on an instrument, or a centered nameplate on a print. */
+.world[data-mast=band] > .work .mast {
+  margin-inline:calc(-1 * var(--pad));
+  background:var(--ink);color:var(--paper);
+  --mark:inherit;
+  padding:clamp(12px,1.8svh,24px) var(--pad);
+  & strong {text-transform:uppercase;font:650 clamp(16px,1.6vw,36px)/1 var(--mono);letter-spacing:-.055em}
+  & i {font-size:1.5em}
+  & >span {margin-right:auto;border-left:1px solid;padding-left:1.4em;margin-left:.4em}
+  & .switches .shuffle {border:0}
+  & .switches :is(.music,.more) {border-radius:0;border:1px solid color-mix(in srgb,currentColor 42%,transparent)}
+}
+.world > .work:is(.drawing,.matrix,.mixtape) .primary {
+  background:var(--ink);color:var(--paper);padding:14px 22px;border:0
+}
+.world[data-mast=spine] > .work .primary {
+  padding:12px 22px;border-radius:60px;border:1px solid
+}
+@media(min-width:851px) and (aspect-ratio>1/1) {
+  .world[data-mast=spine] > .work {
+    --binding:clamp(72px,6vw,112px);
+    padding-left:calc(var(--binding) + var(--pad));
+    & .mast {
+      position:absolute;inset:0 auto 0 0;width:var(--binding);
+      flex-direction:column;border-right:1px solid;gap:24px;
+      justify-content:flex-start;padding:var(--pad) 0;
+    }
+    & .mast strong {writing-mode:vertical-rl;rotate:180deg;font-size:clamp(22px,2vw,38px)}
+    & .mast >span {writing-mode:vertical-rl;rotate:180deg;margin:auto}
+    & .switches {flex-direction:column;margin-top:auto}
+    & .switches button {border-radius:50%;height:44px;width:44px}
+    & .switches .shuffle {font-size:0;padding:0;background:var(--ink);color:var(--paper)}
+  }
+  .world > .work.loom .mast {background:var(--paper)}
+  @media(max-height:650px){.world[data-mast=spine] > .work .mast >span {display:none}}
+  .world[data-mast=plate] > .work .mast {
+    display:grid;grid-template-columns:1fr auto 1fr;
+    & strong {grid-column:2;font:italic 600 clamp(33px,3.3vw,72px)/1.06 var(--book)}
+    & strong i {display:none}
+    & >span {grid-column:1;grid-row:1}
+    & .switches {justify-self:end}
+    & .switches button {border:none}
+    & .switches .shuffle {padding:0 1em;border:1px solid;border-radius:50%}
+  }
+}
+@media(max-width:480px){
+  .world[data-mast=band] > .work .mast {
+    & strong {font-size:14px}
+    & .switches .shuffle {padding:0 6px}
+  }
+}
+@media(max-width:850px),(max-aspect-ratio:1/1) {
+  .world[data-mast=spine] > .work .mast {
+    border-bottom:1px solid var(--line);
+    & .shuffle {background:var(--ink);color:var(--paper);border:0}
+  }
+  .world[data-mast=plate] > .work .mast {
+    & strong {font:italic 600 clamp(20px,6vw,36px)/1 var(--book)}
+    & strong i {display:none}
+    & .shuffle {border-radius:50%}
+    & .more {border:0}
+  }
+}

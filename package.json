@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "audit:slogans": "tsx scripts/audit-slogans.ts && tsx scripts/audit-localized-slogans.ts",
+    "audit:editions": "tsx scripts/audit-editions.ts",
     "audit:exposure": "tsx scripts/audit-exposure.ts"
   },
   "devDependencies": {
@@ -21,8 +22,18 @@
     "vite": "^7.2.2"
   },
   "dependencies": {
-    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/big-shoulders": "^5.3.1",
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource-variable/manrope": "^5.2.8",
-    "@fontsource-variable/space-grotesk": "^5.2.9"
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/oswald": "^5.3.1",
+    "@fontsource-variable/playfair-display": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.2.9",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource/jersey-10": "^5.3.1"
   }
 }
