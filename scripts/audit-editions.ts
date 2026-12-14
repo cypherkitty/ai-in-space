@@ -12,8 +12,17 @@ const server = await createServer({
 try {
   const { generateDesign, generatedDesigns, sceneCount, remixCopy } = await server.ssrLoadModule('/src/lib/designs.ts');
   const { artDirection, modeFor, silhouette } = await server.ssrLoadModule('/src/lib/direction.ts');
+  const { decisionFor } = await server.ssrLoadModule('/src/lib/worlds/decisions.ts');
+  const { chapterOf, chapterPath } = await server.ssrLoadModule('/src/lib/worlds/chapters.ts');
   const { mission } = await server.ssrLoadModule('/src/lib/worlds/experiments/catalog.ts');
   const { planFor, worlds, profile, framing, delivery, mastFor } = await server.ssrLoadModule('/src/lib/worlds/plan.ts');
+  for (const path of ['#/mix/69','#/mix/69/123','#/s/18','#/next/54/54']) {
+    for (const chapter of ['home','lab','call','call/a','call/b']) {
+      assert.equal(chapterOf(path + chapterPath(chapter)),chapter);
+    }
+  }
+  assert.equal(chapterOf('#/v/lab'),'home');
+  const topics = new Set<string>();
   const variations = new Set<string>();
   const formats = new Set<string>();
   const { localizeDesign, researchFor } = await server.ssrLoadModule('/src/lib/i18n.ts');
@@ -40,6 +49,17 @@ try {
     assert.deepEqual(visuals(design), visuals(rewrite), 'Message seed changed the art for seed ' + seed);
     assert.ok(design.scene && design.widgets.length && design.title && design.summary);
     const plan = planFor(design);
+    const { topic } = mission(design.topic, design.messageId);
+    topics.add(topic);
+    const decision = decisionFor(topic, seed, design.scene);
+    assert.ok(decision.image && decision.image !== design.scene);
+    for (const lang of [0,1]) {
+      assert.ok(decision.title[lang] && decision.prompt[lang]);
+      for (const field of [0,1,2]) {
+        assert.ok(decision.a[field][lang] && decision.b[field][lang]);
+        assert.notEqual(decision.a[field][lang],decision.b[field][lang]);
+      }
+    }
     assert.deepEqual(plan,planFor(localized));
     formats.add(plan.reading);
     variations.add([plan.mode,plan.alt,plan.bg].join('/'));
@@ -50,6 +70,7 @@ try {
   assert.deepEqual(modes, new Set(Object.keys(silhouette)));
   assert.equal(variations.size,worlds.length*2*3);
   assert.equal(formats.size,7);
+  assert.equal(topics.size,16);
   const combinations = new Set<string>();
   for (let seed=0; seed<16384; seed++) {
     const {mode,alt,bg,reading} = planFor(generateDesign(seed));

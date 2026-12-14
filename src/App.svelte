@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
+  import { chapterOf, chapterPath, type Chapter } from './lib/worlds/chapters';
   import Expedition from './lib/worlds/Expedition.svelte';
   import Radio from './lib/Radio.svelte';
   import { closeRadio, cue, visible } from './lib/radio';
@@ -18,6 +19,7 @@
   let active: Design;
   let locale: Locale = 'en';
   let settings = '';
+  let chapter:Chapter = 'home';
   let linkedDesign = false;
   const localeKey = 'ai-in-space-locale';
   $: localized = active && localizeDesign(active, locale);
@@ -76,14 +78,19 @@
     // same URL intentionally ignores it so the generator rolls again.
     const address = location.hash || (event && history.state?.edition) || '';
     const [hash = '', fx = ''] = address.split('?fx=');
+    const next = chapterOf(hash);
+    const edition = hash.slice(0,hash.length-chapterPath(next).length);
+    const sameEdition = active && modern && !gallery && edition === '#' + editionHash(active);
+    chapter = next;
     settings = fx;
     gallery = hash === '#/gallery';
-    if (!gallery) {
-      active = resolve(hash);
+    if (!gallery && !sameEdition) {
+      active = resolve(edition);
       if (!location.hash && modern) history.replaceState({ edition: '#' + editionHash(active) }, '');
       cue(stream(active.seed ?? artDirection(active).seed, 8));
     }
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!sameEdition) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (modern && !gallery && (sameEdition || chapter!=='home')) showChapter(chapter, !!sameEdition && !!event);
     tick().then(() => trackPageView(gallery ? { page_type: 'design_gallery' }
       : { page_type: 'landing_design', ...designAnalyticsContext(active), composition: modern ? planFor(active).mode : artDirection(active).mode }));
   }
@@ -142,6 +149,23 @@
     return d.copySeed === undefined ? '/v/' + d.id : '/c/' + d.id + '/' + d.copySeed;
   }
 
+  async function showChapter(page:Chapter, smooth:boolean) {
+    const design = active;
+    await tick();
+    if (!smooth) await document.fonts.ready;
+    if (active!==design || page!==chapter || gallery) return;
+    const target = page==='home' ? document.querySelector<HTMLElement>('.world')
+      : document.getElementById(page==='lab'?'experiment':'decision');
+    target?.scrollIntoView({behavior:smooth?'auto':'instant'});
+    target?.focus({preventScroll:true});
+  }
+
+  function navigate(page: Chapter) {
+    const hash = '#' + editionHash(active) + chapterPath(page) + (settings ? '?fx=' + settings : '');
+    if (location.hash === hash || (page==='home' && !location.hash)) showChapter(page,true);
+    else location.hash = hash;
+  }
+
   function changeCopy(fx: string) {
     for (let attempt = 0; attempt < 32; attempt++) {
       const next = remixCopy(active, randomSeedDistinctFrom(active.seed, active.copySeed));
@@ -152,10 +176,10 @@
     }
   }
 
-  async function share(fx: string): Promise<boolean> {
+  async function share(fx: string, page:Chapter='home'): Promise<boolean> {
     const url = new URL(location.href);
     url.search = '?lang=' + locale;
-    url.hash = editionHash(active) + (fx ? '?fx=' + fx : '');
+    url.hash = editionHash(active) + chapterPath(page) + (fx ? '?fx=' + fx : '');
     try {
       await navigator.clipboard.writeText(url.href);
       return true;
@@ -182,7 +206,7 @@
   <Gallery designs={designs.map(d => localizeDesign(byId(d.id) ?? d, locale))} {locale} onLocaleChange={setLocale} onOpen={open} onMix={newSite} />
 {:else if localized && modern}
   {#key localized.id + '/' + localized.editionSize}
-    <Expedition design={localized} {settings} {locale} onLocaleChange={setLocale} onCopy={changeCopy} onMix={newSite} onShare={share} />
+    <Expedition design={localized} {chapter} {navigate} {settings} {locale} onLocaleChange={setLocale} onCopy={changeCopy} onMix={newSite} onShare={share} />
   {/key}
 {:else if localized}
   <Landing design={localized} {settings} {locale} onLocaleChange={setLocale} onCopy={changeCopy} onMix={newSite} onShare={share} />

@@ -22,6 +22,9 @@ npm run build
 - `/` — a fresh procedural site on every load
 - `#/mix/68` — an assembly drawing in the current 40-family generator
 - `#/mix/68/67890` — the same visual seed with a separate copy seed
+- `#/mix/54/lab` — drive the rover on page two
+- `#/mix/54/call` — choose a route on page three
+- `#/mix/54/call/a` and `#/mix/54/call/b` — the two possible crew replies
 - `#/next/54` — a saved edition from the 13-family generator
 - `#/next/54/67890` — the same visual seed with a separate copy seed
 - `#/s/18` — a reproducible edition using the original ten compositions
@@ -66,7 +69,7 @@ For CI deploys to Cloudflare Pages, add a repo secret `CLOUDFLARE_API_TOKEN` wit
 
 The homepage draws from **40 interactive families**. `src/lib/visits.ts` shuffles all 40 for each round. It spaces out similar compositions and checks the last 32 visits across round boundaries. Consecutive rolls avoid the same framing, header treatment and base color. The picker also checks the last two experiments, four source layouts, 20 photographs and 40 messages. It keeps the upcoming order and recent visits in local storage. With storage disabled, the order lasts for the current document. A shared link or browser history entry always opens the requested edition. Its family counts as seen for this round, even if it was the first page opened. Reopening the same link does not use up another family.
 
-Each family has two variants, three palettes and three experiment formats chosen from seven. This gives 720 combinations before individual photographs, messages and procedural details. Returning families switch variant, palette and format. New rolls also change how you reach the experiment, moving between an inline section, an overlay panel and a full-screen experience.
+Each family has two variants, three palettes and three experiment formats chosen from seven. This gives 720 combinations before individual photographs, messages and procedural details. Returning families switch variant, palette and format. Every edition has three linked pages in one continuous scroll. The final scene rotates between panoramic, editorial and cinematic layouts.
 
 The homepage uses `src/lib/worlds/Expedition.svelte`. Each scene receives a reproducible plan from `worlds/plan.ts`, with its own component, interaction and layout. Independent hash streams choose the scene, variant, palette, geometry and sound. `designs.ts` supplies the photograph, topic, copy and instrument mix. `direction.ts` provides the image focal points and maintains the archived layouts used by `Landing.svelte`.
 
@@ -113,7 +116,11 @@ The homepage uses `src/lib/worlds/Expedition.svelte`. Each scene receives a repr
 | `#/mix/75` | Knot · Rotate a projected torus knot |
 | `#/mix/67` | Summit · Pan across mountains |
 
-The opening action launches one of eight interactive experiments. The topic of the message determines the experiment and the visual seed controls the presentation. Try driving a rover through loose sand at `#/mix/54`, sharing records between stations at `#/mix/6`, or aligning radio signals at `#/mix/69`. The other experiments cover imaging, resource budgets, recovery after a restart, eclipses and polarization. These are illustrative models. Notes sit beside the controls, below them or inside **Field notes**.
+The opening action leads to page two, one of eight interactive experiments. The topic of the message determines the experiment and the visual seed controls the presentation. Try driving a rover through loose sand at `#/mix/54`, sharing records between stations at `#/mix/6`, or aligning radio signals at `#/mix/69`. The other experiments cover imaging, resource budgets, recovery after a restart, eclipses and polarization. These are illustrative models. Notes sit beside the controls, below them or inside **Field notes**.
+
+**Make the call** leads to page three. Each of the 16 research topics has a fictional scenario, two decisions and a different crew reply for each. **Save mission patch** downloads a locally generated SVG. **Choose again** lets you explore the other outcome.
+
+The experiment, decision and reply have individual hash links. Share on the relevant page to copy its link. Moving between pages of the same edition keeps the experiment state and does not consume a new family in the visit history. Reloading resets the controls but restores a linked outcome.
 
 Reduced motion disables the animated scene transitions and continuous motion.
 

@@ -162,8 +162,8 @@ const formats = {
   print: ['strip','sheet','takeover']
 } as const;
 export const delivery = {
-  margin:'inline', panorama:'inline', strip:'inline',
-  sheet:'panel', tray:'panel', plate:'panel', takeover:'fullscreen'
+  margin:'panorama', panorama:'panorama', strip:'panorama',
+  sheet:'print', tray:'print', plate:'print', takeover:'cinematic'
 } as const;
 export const formatFor = (mode:World, seed:number, original=false) =>
   formats[reading[mode]][original ? 0 : hash(seed,11)%3]!;
